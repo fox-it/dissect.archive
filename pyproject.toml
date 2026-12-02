@@ -68,9 +68,9 @@ dev = [
 ]
 
 [project.scripts]
-vma-extract = "dissect.archive.tools.backup:main"
-vbk-extract = "dissect.archive.tools.backup:main"
-backup-extract = "dissect.archive.tools.backup:main"
+dissect-vma-extract = "dissect.archive.tools.backup:main"
+dissect-vbk-extract = "dissect.archive.tools.backup:main"
+dissect-backup-extract = "dissect.archive.tools.backup:main"
 
 [tool.ruff]
 line-length = 120

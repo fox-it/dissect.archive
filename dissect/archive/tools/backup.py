@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import io
 import logging
 import sys
 from pathlib import Path
@@ -99,7 +100,7 @@ def setup_logging(logger: logging.Logger, verbosity: int) -> None:
 
 
 def extract_vma(vma: VMA, out_dir: Path) -> None:
-    log.info("Extracting config files")
+    log.info("Extracting config file(s)")
     for config_name, config_data in vma.configs().items():
         out_file = out_dir.joinpath(config_name)
 
@@ -132,13 +133,13 @@ def extract_vma(vma: VMA, out_dir: Path) -> None:
                     if mask == 0xFFFF:
                         fh_out.write(vma.fh.read(c_vma.VMA_CLUSTER_SIZE))
                     elif mask == 0:
-                        fh_out.write(b"\x00" * c_vma.VMA_CLUSTER_SIZE)
+                        fh_out.seek(c_vma.VMA_CLUSTER_SIZE, io.SEEK_CUR)
                     else:
                         for allocated, count in _iter_mask(mask, 16):
                             if allocated:
                                 fh_out.write(vma.fh.read(count * c_vma.VMA_BLOCK_SIZE))
                             else:
-                                fh_out.write(b"\x00" * count * c_vma.VMA_BLOCK_SIZE)
+                                fh_out.seek(count * c_vma.VMA_BLOCK_SIZE, io.SEEK_CUR)
 
                     progress.update(tasks[dev_id], advance=c_vma.VMA_CLUSTER_SIZE)
         except Exception as e:
@@ -172,7 +173,7 @@ def extract_vbk(vbk: VBK, out_dir: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Hypervisor backup extractor")
+    parser = argparse.ArgumentParser(description="Hypervisor backup (VMA, VBK) extractor")
     parser.add_argument("input", type=Path, help="path to backup file")
     parser.add_argument("-o", "--output", type=Path, required=True, help="path to output directory")
     parser.add_argument("-v", "--verbose", action="count", default=3, help="increase output verbosity")
@@ -180,12 +181,12 @@ def main() -> None:
 
     setup_logging(log, args.verbose)
 
-    in_file = args.input.resolve()
+    in_file: Path = args.input.resolve()
     if not in_file.exists():
         log.error("Input file does not exist: %s", in_file)
         parser.exit()
 
-    out_dir = args.output.resolve()
+    out_dir: Path = args.output.resolve()
     if not out_dir.exists():
         log.error("Output path does not exist: %s", out_dir)
         parser.exit()
