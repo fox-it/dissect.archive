@@ -16,6 +16,7 @@ import hashlib
 import io
 
 import pytest
+from dissect.cstruct.util import offsetof
 
 from dissect.archive.tibx.c_tibx import PAGE_SIZE, TLV_META, TLV_SEGMENT_MAP, c_tibx
 from dissect.archive.tibx.exception import CorruptArchiveError, InvalidPasswordError
@@ -74,7 +75,7 @@ def _rewrite_commit_info(data: bytearray, offset: int, **fields: int) -> None:
     """Set ``fields`` of the commit info page at ``offset`` in ``data``, and fix up both its CRCs."""
     page = data[offset : offset + PAGE_SIZE]
     for field, value in fields.items():
-        start = len(c_tibx.page_header) + c_tibx.arci_header.fields[field].offset
+        start = len(c_tibx.page_header) + offsetof(c_tibx.arci_header, field)
         page[start : start + 8] = value.to_bytes(8, "big")
     page[ARCI_CRC64_OFFSET : ARCI_CRC64_OFFSET + 8] = arci_crc64(bytes(page)).to_bytes(8, "big")
     page[4:8] = page_crc32c(bytes(page)).to_bytes(4, "big")

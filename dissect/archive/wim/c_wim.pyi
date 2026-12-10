@@ -101,6 +101,7 @@ class _c_wim(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             SubstituteNameOffset: _c_wim.uint16 | None = ...,
             SubstituteNameLength: _c_wim.uint16 | None = ...,
             PrintNameOffset: _c_wim.uint16 | None = ...,
@@ -119,6 +120,7 @@ class _c_wim(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             SubstituteNameOffset: _c_wim.uint16 | None = ...,
             SubstituteNameLength: _c_wim.uint16 | None = ...,
             PrintNameOffset: _c_wim.uint16 | None = ...,
@@ -141,6 +143,7 @@ class _c_wim(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Size: __cs__.CharArray | None = ...,
             Flags: _c_wim.RESHDR_FLAG | None = ...,
             Offset: _c_wim.int64 | None = ...,
@@ -158,6 +161,7 @@ class _c_wim(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Base: _c_wim._RESHDR_DISK_SHORT | None = ...,
             PartNumber: _c_wim.uint16 | None = ...,
             RefCount: _c_wim.uint32 | None = ...,
@@ -199,6 +203,7 @@ class _c_wim(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             ImageTag: __cs__.CharArray | None = ...,
             Size: _c_wim.uint32 | None = ...,
             Version: _c_wim.uint32 | None = ...,
@@ -226,6 +231,7 @@ class _c_wim(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             TotalLength: _c_wim.uint32 | None = ...,
             NumEntries: _c_wim.uint32 | None = ...,
             EntryLength: __cs__.Array[_c_wim.uint64] | None = ...,
@@ -256,6 +262,7 @@ class _c_wim(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Length: _c_wim.int64 | None = ...,
             Attributes: _c_wim.FILE_ATTRIBUTE | None = ...,
             SecurityId: _c_wim.uint32 | None = ...,
@@ -288,6 +295,7 @@ class _c_wim(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Length: _c_wim.int64 | None = ...,
             Unused1: _c_wim.int64 | None = ...,
             Hash: __cs__.CharArray | None = ...,
@@ -306,6 +314,7 @@ class _c_wim(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Size: _c_wim.uint32 | None = ...,
             NumElements: _c_wim.uint32 | None = ...,
             ChunkSize: _c_wim.uint32 | None = ...,
