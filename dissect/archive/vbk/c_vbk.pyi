@@ -18,6 +18,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             FormatVersion: _c_vbk.uint32 | None = ...,
             Initialized: _c_vbk.uint32 | None = ...,
             DigestTypeLength: _c_vbk.uint32 | None = ...,
@@ -35,7 +36,7 @@ class _c_vbk(__cs__.cstruct):
         CRC: _c_vbk.uint32
         ContainsSnapshot: _c_vbk.uint32
         @overload
-        def __init__(self, CRC: _c_vbk.uint32 | None = ..., ContainsSnapshot: _c_vbk.uint32 | None = ...): ...
+        def __init__(self, /, CRC: _c_vbk.uint32 | None = ..., ContainsSnapshot: _c_vbk.uint32 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -43,7 +44,7 @@ class _c_vbk(__cs__.cstruct):
         RootPage: _c_vbk.int64
         Count: _c_vbk.uint64
         @overload
-        def __init__(self, RootPage: _c_vbk.int64 | None = ..., Count: _c_vbk.uint64 | None = ...): ...
+        def __init__(self, /, RootPage: _c_vbk.int64 | None = ..., Count: _c_vbk.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -57,6 +58,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             RootPage: _c_vbk.int64 | None = ...,
             Count: _c_vbk.uint64 | None = ...,
             FreeRootPage: _c_vbk.int64 | None = ...,
@@ -70,7 +72,7 @@ class _c_vbk(__cs__.cstruct):
     class CryptoStoreRecord(__cs__.Structure):
         RootPage: _c_vbk.int64
         @overload
-        def __init__(self, RootPage: _c_vbk.int64 | None = ...): ...
+        def __init__(self, /, RootPage: _c_vbk.int64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -86,6 +88,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Version: _c_vbk.uint64 | None = ...,
             StorageEOF: _c_vbk.uint64 | None = ...,
             BanksCount: _c_vbk.uint32 | None = ...,
@@ -104,7 +107,11 @@ class _c_vbk(__cs__.cstruct):
         Size: _c_vbk.uint32
         @overload
         def __init__(
-            self, CRC: _c_vbk.uint32 | None = ..., Offset: _c_vbk.uint64 | None = ..., Size: _c_vbk.uint32 | None = ...
+            self,
+            /,
+            CRC: _c_vbk.uint32 | None = ...,
+            Offset: _c_vbk.uint64 | None = ...,
+            Size: _c_vbk.uint32 | None = ...,
         ): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
@@ -113,7 +120,7 @@ class _c_vbk(__cs__.cstruct):
         MaxBanks: _c_vbk.uint32
         StoredBanks: _c_vbk.uint32
         @overload
-        def __init__(self, MaxBanks: _c_vbk.uint32 | None = ..., StoredBanks: _c_vbk.uint32 | None = ...): ...
+        def __init__(self, /, MaxBanks: _c_vbk.uint32 | None = ..., StoredBanks: _c_vbk.uint32 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -126,6 +133,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             PageCount: _c_vbk.uint16 | None = ...,
             Flags: _c_vbk.uint16 | None = ...,
             Unk0: __cs__.CharArray | None = ...,
@@ -147,6 +155,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             PageCount: _c_vbk.uint16 | None = ...,
             Flags: _c_vbk.uint16 | None = ...,
             Unk0: __cs__.CharArray | None = ...,
@@ -163,7 +172,7 @@ class _c_vbk(__cs__.cstruct):
         NextPage: _c_vbk.int64
         Unk0: _c_vbk.int32
         @overload
-        def __init__(self, NextPage: _c_vbk.int64 | None = ..., Unk0: _c_vbk.int32 | None = ...): ...
+        def __init__(self, /, NextPage: _c_vbk.int64 | None = ..., Unk0: _c_vbk.int32 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -174,6 +183,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Magic: _c_vbk.uint32 | None = ...,
             CRC: _c_vbk.uint32 | None = ...,
             SourceSize: _c_vbk.uint32 | None = ...,
@@ -185,7 +195,7 @@ class _c_vbk(__cs__.cstruct):
         RootPage: _c_vbk.uint64
         Count: _c_vbk.uint64
         @overload
-        def __init__(self, RootPage: _c_vbk.uint64 | None = ..., Count: _c_vbk.uint64 | None = ...): ...
+        def __init__(self, /, RootPage: _c_vbk.uint64 | None = ..., Count: _c_vbk.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -196,6 +206,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             RootPage: _c_vbk.uint64 | None = ...,
             Count: _c_vbk.uint32 | None = ...,
             Data: __cs__.CharArray | None = ...,
@@ -215,6 +226,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             UpdateInProgress: _c_vbk.uint16 | None = ...,
             Unk3: _c_vbk.uint8 | None = ...,
             Format: _c_vbk.uint8 | None = ...,
@@ -239,6 +251,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             UpdateInProgress: _c_vbk.uint16 | None = ...,
             Unk3: _c_vbk.uint8 | None = ...,
             Format: _c_vbk.uint8 | None = ...,
@@ -260,6 +273,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Unk0: _c_vbk.uint32 | None = ...,
             BlocksVector: _c_vbk.BlocksVectorHeader | None = ...,
             FibSize: _c_vbk.uint64 | None = ...,
@@ -278,6 +292,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Unk0: _c_vbk.uint32 | None = ...,
             BlocksVector: _c_vbk.BlocksVectorHeader | None = ...,
             FibSize: _c_vbk.uint64 | None = ...,
@@ -288,7 +303,7 @@ class _c_vbk(__cs__.cstruct):
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     class DirItemType(__cs__.Enum):
-        # None = ...
+        NONE = ...
         SubFolder = ...
         ExtFib = ...
         IntFib = ...
@@ -310,6 +325,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Type: _c_vbk.DirItemType | None = ...,
             NameLength: _c_vbk.uint32 | None = ...,
             Name: __cs__.CharArray | None = ...,
@@ -326,7 +342,7 @@ class _c_vbk(__cs__.cstruct):
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     class BlockFlags(__cs__.Flag):
-        # None = ...
+        NONE = ...
         Updated = ...
         CommitInProgress = ...
 
@@ -352,6 +368,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             RootPage: _c_vbk.int64 | None = ...,
             BlockSize: _c_vbk.uint64 | None = ...,
             Count: _c_vbk.uint64 | None = ...,
@@ -373,6 +390,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Format: _c_vbk.uint8 | None = ...,
             UsageCounter: _c_vbk.uint32 | None = ...,
             Offset: _c_vbk.uint64 | None = ...,
@@ -402,6 +420,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             Format: _c_vbk.uint8 | None = ...,
             UsageCounter: _c_vbk.uint32 | None = ...,
             Offset: _c_vbk.uint64 | None = ...,
@@ -426,6 +445,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             BlockSize: _c_vbk.uint32 | None = ...,
             Type: _c_vbk.BlockLocationType | None = ...,
             Digest: __cs__.CharArray | None = ...,
@@ -445,6 +465,7 @@ class _c_vbk(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             BlockSize: _c_vbk.uint32 | None = ...,
             Type: _c_vbk.BlockLocationType | None = ...,
             Digest: __cs__.CharArray | None = ...,
@@ -457,13 +478,13 @@ class _c_vbk(__cs__.cstruct):
 
     class PatchBlockDescriptor(__cs__.Structure):
         @overload
-        def __init__(self): ...
+        def __init__(self, /): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     class PatchBlockDescriptorV7(__cs__.Structure):
         @overload
-        def __init__(self): ...
+        def __init__(self, /): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 

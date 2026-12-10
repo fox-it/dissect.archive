@@ -51,7 +51,7 @@ FIRST_CI_OFFSET = 2 * PAGE_SIZE
 
 # arci_header.crc64 covers the first 512 bytes of an ARCI page, envelope included
 ARCI_CRC64_SIZE = 512
-ARCI_CRC64_OFFSET = len(c_tibx.page_header) + c_tibx.arci_header.fields["crc64"].offset
+ARCI_CRC64_OFFSET = len(c_tibx.page_header) + c_tibx.arci_header.__members__["crc64"].offset
 
 # Pages read per step of the backward scan for the live root: 64 KiB growing to 4 MiB.
 # Acronis's own scan doubles the same way, from 256 KiB to 4 MiB; the newest commit is

@@ -74,7 +74,7 @@ def _rewrite_commit_info(data: bytearray, offset: int, **fields: int) -> None:
     """Set ``fields`` of the commit info page at ``offset`` in ``data``, and fix up both its CRCs."""
     page = data[offset : offset + PAGE_SIZE]
     for field, value in fields.items():
-        start = len(c_tibx.page_header) + c_tibx.arci_header.fields[field].offset
+        start = len(c_tibx.page_header) + c_tibx.arci_header.__members__[field].offset
         page[start : start + 8] = value.to_bytes(8, "big")
     page[ARCI_CRC64_OFFSET : ARCI_CRC64_OFFSET + 8] = arci_crc64(bytes(page)).to_bytes(8, "big")
     page[4:8] = page_crc32c(bytes(page)).to_bytes(4, "big")

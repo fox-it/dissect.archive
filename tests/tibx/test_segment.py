@@ -22,7 +22,7 @@ def _with_header(page: bytes, **fields: int) -> bytes:
     header = c_tibx.segment_header(bytes(pg[SEGMENT_HEADER_OFFSET:]))
     for name, value in fields.items():
         setattr(header, name, value)
-    pg[SEGMENT_HEADER_OFFSET : SEGMENT_HEADER_OFFSET + len(c_tibx.segment_header)] = header.dumps()
+    pg[SEGMENT_HEADER_OFFSET : SEGMENT_HEADER_OFFSET + len(c_tibx.segment_header)] = bytes(header)
     return finalize(pg)
 
 

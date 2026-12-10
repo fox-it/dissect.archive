@@ -57,7 +57,7 @@ def _variable_cells(cells: list[Cell]) -> bytes:
     # The cells of a variable-key tree: one group, each cell led by its leb128 lengths, a
     # tombstone's with a value length of 0 and no value
     alive = sum(1 << index for index, cell in enumerate(cells) if cell.alive)
-    out = c_tibx.lsm_cell_group_header(count=len(cells), alive=alive).dumps()
+    out = bytes(c_tibx.lsm_cell_group_header(count=len(cells), alive=alive))
     for cell in cells:
         value = cell.value if cell.alive else b""
         out += bytes([len(cell.key), len(value)]) + cell.key + value
@@ -66,7 +66,7 @@ def _variable_cells(cells: list[Cell]) -> bytes:
 
 def test_compact_cells_variable_length() -> None:
     key = b"K" * 200
-    buf = c_tibx.lsm_cell_group_header(count=2, alive=0b11).dumps()
+    buf = bytes(c_tibx.lsm_cell_group_header(count=2, alive=0b11))
     buf += bytes([200 & 0x7F | 0x80, 200 >> 7, 3]) + key + b"abc" + bytes([1, 0]) + b"k"
     decoded = decode_cells_compact(buf, 2, key_length=0, value_length=0)
     assert [(c.key, c.value) for c in decoded] == [(key, b"abc"), (b"k", b"")]
@@ -76,7 +76,7 @@ def test_compact_cells_variable_length_tombstones() -> None:
     # A deleted item of the imap: both lengths, the value's 0, then the key. Read as if it
     # stored its key length only, the 0 became a key length and the stream fell out of step
     key = b"K" * 200
-    buf = c_tibx.lsm_cell_group_header(count=4, alive=0b1001).dumps()
+    buf = bytes(c_tibx.lsm_cell_group_header(count=4, alive=0b1001))
     buf += bytes([2, 3]) + b"ab" + b"xyz"
     buf += bytes([200 & 0x7F | 0x80, 200 >> 7, 0]) + key
     buf += bytes([3, 0]) + b"abc"
@@ -164,7 +164,7 @@ def test_lsb_ignores_slots_past_nr_ctree() -> None:
     # Acronis reads only nr_ctree slots: a stale ctree past them is not part of the tree
     payload = bytearray(lsb(8, 4, ctrees=[(3 * PAGE, 5)]))
     slot = LSB_CTREE_OFFSET + len(c_tibx.ctree_ref)
-    payload[slot : slot + len(c_tibx.ctree_ref)] = c_tibx.ctree_ref(offset=9 * PAGE, tree_sz=PAGE, tree_nr=7).dumps()
+    payload[slot : slot + len(c_tibx.ctree_ref)] = bytes(c_tibx.ctree_ref(offset=9 * PAGE, tree_sz=PAGE, tree_nr=7))
     sb = LsmSuperBlock(bytes(payload), tlv_index=1)
     assert [ctree.root_page for ctree in sb.ctrees] == [3]
     assert sb.ctrees[0].tree_nr == 5
@@ -213,7 +213,7 @@ def _unchecked_lsm_page(page_type: int, magic: bytes, cells: list[Cell], key_len
         on_disk_size=len(stream),
         seq=1,
     )
-    page[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.lsm_page_header)] = header.dumps()
+    page[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.lsm_page_header)] = bytes(header)
     start = ENVELOPE_SIZE + LSM_CELL_STREAM_OFFSET
     page[start : start + len(stream)] = stream
     return bytes(page)

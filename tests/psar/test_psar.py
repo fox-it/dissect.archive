@@ -84,7 +84,7 @@ def make_psar(
         entry.size ^= m1 ^ m2
         entry.flags ^= m0 ^ m3
         entry.unk_1c ^= m0 ^ m1
-        table += entry.dumps()
+        table += bytes(entry)
 
     if lba_end is None:
         lba_end = lba_start + len(blocks) * block_lbas - 1
@@ -96,14 +96,16 @@ def make_psar(
         table_offset=TABLE_OFFSET,
         disc_id=DISC_ID,
     )
-    header = c_psar.Header(
-        magic=b"NPUMDIMG",
-        np_flags=0x2,
-        block_lbas=block_lbas,
-        content_id=CONTENT_ID,
-        body=npdrm.decrypt(body.dumps(), HEADER_KEY, VERSION_KEY),
-        header_key=HEADER_KEY,
-    ).dumps()
+    header = bytes(
+        c_psar.Header(
+            magic=b"NPUMDIMG",
+            np_flags=0x2,
+            block_lbas=block_lbas,
+            content_id=CONTENT_ID,
+            body=npdrm.decrypt(bytes(body), HEADER_KEY, VERSION_KEY),
+            header_key=HEADER_KEY,
+        )
+    )
     header = header[:0xC0] + make_mac(header[:0xC0]) + header[0xD0:]
 
     return BytesIO(header + table + data)

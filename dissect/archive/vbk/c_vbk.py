@@ -150,7 +150,7 @@ struct IncrementHeader {
 };                                                  /* 0xC0 */
 
 enum DirItemType : uint32 {
-    None                = 0,
+    NONE                = 0,
     SubFolder           = 1,
     ExtFib              = 2,
     IntFib              = 3,
@@ -177,7 +177,7 @@ struct DirItemRecord {
 /* Block descriptors */
 
 flag BlockFlags : uint8 {
-    None                = 0x00,
+    NONE                = 0x00,
     Updated             = 0x01,
     CommitInProgress    = 0x02,
 };

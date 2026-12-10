@@ -56,7 +56,7 @@ class PSAR:
             raise InvalidHeaderError(f"Invalid PSAR magic: {self.header.magic!r}")
 
         # The version key is not stored, but is recovered from the MAC of the first 0xc0 bytes of the header
-        self.version_key = npdrm.derive_version_key(self.header.dumps()[:0xC0], self.header.header_mac)
+        self.version_key = npdrm.derive_version_key(bytes(self.header)[:0xC0], self.header.header_mac)
         self.body = c_psar.HeaderBody(npdrm.decrypt(self.header.body, self.header.header_key, self.version_key))
 
         if not 0 < self.header.block_lbas <= MAX_BLOCK_LBAS:
