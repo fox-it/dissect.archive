@@ -68,7 +68,7 @@ ARCH_COMMIT_SEQUENCE_OFFSET = 0x188
 def blank_page(page_type: int) -> bytearray:
     """A zeroed page carrying just the envelope marker and ``page_type``."""
     page = bytearray(PAGE)
-    page[:ENVELOPE_SIZE] = c_tibx.page_header(marker=PAGE_MARKER, type=c_tibx.PageType(page_type)).dumps()
+    page[:ENVELOPE_SIZE] = bytes(c_tibx.page_header(marker=PAGE_MARKER, type=c_tibx.PageType(page_type)))
     return page
 
 
@@ -76,7 +76,7 @@ def finalize(pg: bytearray) -> bytes:
     """Stamp the page CRC-32C into the envelope and freeze the page."""
     header = c_tibx.page_header(bytes(pg[:ENVELOPE_SIZE]))
     header.crc32c = page_crc32c(bytes(pg))
-    pg[:ENVELOPE_SIZE] = header.dumps()
+    pg[:ENVELOPE_SIZE] = bytes(header)
     return bytes(pg)
 
 
@@ -89,7 +89,7 @@ def arch_page(created_ms: int, modified_ms: int, uuid: bytes, ci_offset: int = 0
     body = c_tibx.arch_header(
         magic=b"ARCH", created_ms=created_ms, modified_ms=modified_ms, archive_uuid=uuid, ci_offset=ci_offset
     )
-    pg[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.arch_header)] = body.dumps()
+    pg[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.arch_header)] = bytes(body)
     return finalize(pg)
 
 
@@ -110,7 +110,7 @@ def arci_page(arch_offset: int, uuid: bytes, commit_seq: int = 0, prev_ci_offset
         prev_ci_offset=prev_ci_offset,
         uuid=int.from_bytes(uuid, "big"),
     )
-    pg[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.arci_header)] = body.dumps()
+    pg[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.arci_header)] = bytes(body)
     pg[ARCI_CRC64_OFFSET : ARCI_CRC64_OFFSET + 8] = c_tibx.uint64.dumps(arci_crc64(bytes(pg)))
     return finalize(pg)
 
@@ -162,11 +162,11 @@ def segment_pages(
         iv = bytes(range(16))
         if alg in GCM_ALGS:
             ciphertext, tag = AES.new(data_key, AES.MODE_GCM, nonce=iv).encrypt_and_digest(blob)
-            blob = c_tibx.segment_gcm_header(iv=iv, tag=tag).dumps() + ciphertext
+            blob = bytes(c_tibx.segment_gcm_header(iv=iv, tag=tag)) + ciphertext
         else:
             padded = blob + bytes([16 - len(blob) % 16]) * (16 - len(blob) % 16)
             ciphertext = AES.new(data_key, AES.MODE_CBC, iv).encrypt(padded)
-            blob = c_tibx.segment_cbc_header(iv=iv).dumps() + ciphertext
+            blob = bytes(c_tibx.segment_cbc_header(iv=iv)) + ciphertext
         magic, version, key_id = b"SE", 0, 1
     else:
         magic, version, key_id = b"SG", 1, 0
@@ -181,7 +181,7 @@ def segment_pages(
         compression=compression,
         cache_level=cache,
     )
-    first[SEGMENT_HEADER_OFFSET : SEGMENT_HEADER_OFFSET + len(c_tibx.segment_header)] = header.dumps()
+    first[SEGMENT_HEADER_OFFSET : SEGMENT_HEADER_OFFSET + len(c_tibx.segment_header)] = bytes(header)
     first_take = min(len(blob), PAGE - SEGMENT_PAYLOAD_OFFSET)
     first[SEGMENT_PAYLOAD_OFFSET : SEGMENT_PAYLOAD_OFFSET + first_take] = blob[:first_take]
     pages = [finalize(first)]
@@ -217,7 +217,7 @@ def wrap_data_key(data_key: bytes, password: bytes, iter_log2: int = 12, alg: in
     header = c_tibx.wrapped_key(format=FORMAT_PASSWORD, alg=alg, iter_log2=iter_log2, _reserved=0, salt=salt)
     # Two leading bytes so the blob does not start on the format byte -- the parser locates
     # the wrapped key by scanning, and a blob at offset 0 would not exercise that.
-    return b"\x00\x00" + header.dumps() + wrapped
+    return b"\x00\x00" + bytes(header) + wrapped
 
 
 def build_archive(uuid: bytes = b"\xab" * 16) -> bytes:
@@ -428,7 +428,7 @@ def compact_cells(cells: list[Cell]) -> bytes:
         for i, cell in enumerate(group):
             if cell.alive:
                 alive |= 1 << i
-        out += c_tibx.lsm_cell_group_header(count=len(group), alive=alive).dumps()
+        out += bytes(c_tibx.lsm_cell_group_header(count=len(group), alive=alive))
         for cell in group:
             out += cell.key
             if cell.alive:
@@ -466,15 +466,15 @@ def lsb(
         key_length=key_length,
         value_length=value_length,
     )
-    record[: len(c_tibx.lsm_superblock)] = superblock.dumps()
+    record[: len(c_tibx.lsm_superblock)] = bytes(superblock)
     for i, (root_offset, tree_nr) in enumerate(ctrees):
         slot = LSB_CTREE_OFFSET + i * len(c_tibx.ctree_ref)
         ref = c_tibx.ctree_ref(offset=root_offset, tree_sz=PAGE, tree_nr=tree_nr)
-        record[slot : slot + len(c_tibx.ctree_ref)] = ref.dumps()
+        record[slot : slot + len(c_tibx.ctree_ref)] = bytes(ref)
     memtree = c_tibx.lsm_memtree_header(
         encoding=memtree_encoding, node_count=len(memtree_cells), extra_len=len(memtree_blob)
     )
-    record[LSB_MEMTREE_OFFSET : LSB_MEMTREE_OFFSET + len(c_tibx.lsm_memtree_header)] = memtree.dumps()
+    record[LSB_MEMTREE_OFFSET : LSB_MEMTREE_OFFSET + len(c_tibx.lsm_memtree_header)] = bytes(memtree)
     return bytes(record) + memtree_blob
 
 
@@ -483,7 +483,7 @@ def tlv_directory(slots: dict[int, bytes]) -> bytes:
     out = bytearray()
     for index in range(TLV_SLOT_COUNT):
         payload = slots.get(index, b"")
-        out += c_tibx.tlv_header(length=len(payload)).dumps()
+        out += bytes(c_tibx.tlv_header(length=len(payload)))
         out += payload
         out += b"\x00" * (-len(out) % 4)  # the next entry starts on a 4-byte boundary
     return bytes(out)
@@ -513,7 +513,7 @@ def arch_header_page(
         archive_uuid=uuid,
         ci_offset=ci_offset,
     )
-    pg[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.arch_header)] = body.dumps()
+    pg[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.arch_header)] = bytes(body)
     sequence = ENVELOPE_SIZE + ARCH_COMMIT_SEQUENCE_OFFSET
     pg[sequence : sequence + 8] = c_tibx.uint64.dumps(seq)
     pg[ENVELOPE_SIZE + TLV_DIRECTORY_OFFSET : ENVELOPE_SIZE + header_size] = directory
@@ -536,32 +536,34 @@ def lsm_page(page_type: int, magic: bytes, cells: list[Cell], key_length: int, c
         on_disk_size=len(stream),
         seq=1,
     )
-    pg[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.lsm_page_header)] = header.dumps()
+    pg[ENVELOPE_SIZE : ENVELOPE_SIZE + len(c_tibx.lsm_page_header)] = bytes(header)
     start = ENVELOPE_SIZE + LSM_CELL_STREAM_OFFSET
     pg[start : start + len(stream)] = stream
     return finalize(pg)
 
 
 def data_map_key(volume_id: int, source_offset: int, length: int, slice_id: int, extent_id: int) -> bytes:
-    return c_tibx.data_map_key(
-        volume_id=volume_id,
-        source_offset=source_offset,
-        extent_length=length,
-        slice_id=slice_id,
-        extent_id=extent_id,
-    ).dumps()
+    return bytes(
+        c_tibx.data_map_key(
+            volume_id=volume_id,
+            source_offset=source_offset,
+            extent_length=length,
+            slice_id=slice_id,
+            extent_id=extent_id,
+        )
+    )
 
 
 def data_map_value(segment_id: int, extent_index: int = 0xFFFF) -> bytes:
-    return c_tibx.data_map_value(segment_id=segment_id, extent_index=extent_index).dumps()
+    return bytes(c_tibx.data_map_value(segment_id=segment_id, extent_index=extent_index))
 
 
 def segment_map_key(segment_id: int) -> bytes:
-    return c_tibx.segment_map_key(segment_id=segment_id).dumps()
+    return bytes(c_tibx.segment_map_key(segment_id=segment_id))
 
 
 def segment_map_value(page_count: int, page_offset: int, refs: int = 1) -> bytes:
-    return c_tibx.segment_map_value(page_count=page_count, page_offset=page_offset, refs=refs).dumps()
+    return bytes(c_tibx.segment_map_value(page_count=page_count, page_offset=page_offset, refs=refs))
 
 
 class ExtentSpec(NamedTuple):
@@ -583,9 +585,9 @@ class ExtentSpec(NamedTuple):
 
 def slice_record(guid: bytes, created_ms: int, finished_ms: int, flags: int = 0x01) -> bytes:
     """One TLV[5] slices record value: a backup's GUID, its start/finish times and its type and flags."""
-    return c_tibx.slice_record(
-        guid=guid, ctime_ms=created_ms, ftime_ms=finished_ms, flags=c_tibx.SliceFlags(flags)
-    ).dumps()
+    return bytes(
+        c_tibx.slice_record(guid=guid, ctime_ms=created_ms, ftime_ms=finished_ms, flags=c_tibx.SliceFlags(flags))
+    )
 
 
 def leb128(value: int) -> bytes:
@@ -607,7 +609,7 @@ def variable_cells(cells: list[Cell]) -> bytes:
     for group_start in range(0, len(cells), LSM_CELL_GROUP_MAX):
         group = cells[group_start : group_start + LSM_CELL_GROUP_MAX]
         alive = sum(1 << index for index, cell in enumerate(group) if cell.alive)
-        out += c_tibx.lsm_cell_group_header(count=len(group), alive=alive).dumps()
+        out += bytes(c_tibx.lsm_cell_group_header(count=len(group), alive=alive))
         for cell in group:
             value = cell.value if cell.alive else b""
             out += leb128(len(cell.key)) + leb128(len(value)) + cell.key + value
@@ -628,9 +630,9 @@ def imap(items: list[ImapItem]) -> bytes:
     """The TLV[0] imap of ``items``, in its mem-tree."""
     cells = [
         Cell(
-            c_tibx.imap_key(slice_id=item.slice_id, flags=item.flags, type=0).dumps() + item.name,
-            c_tibx.imap_value(extra_streams=0).dumps()
-            + c_tibx.imap_stream(index=0, flags=c_tibx.StreamFlags.WRITTEN, id=item.stream_id, size=item.size).dumps(),
+            bytes(c_tibx.imap_key(slice_id=item.slice_id, flags=item.flags, type=0)) + item.name,
+            bytes(c_tibx.imap_value(extra_streams=0))
+            + bytes(c_tibx.imap_stream(index=0, flags=c_tibx.StreamFlags.WRITTEN, id=item.stream_id, size=item.size)),
         )
         for item in items
     ]
@@ -685,7 +687,7 @@ def build_lsm_archive(
             len(c_tibx.slice_record),
             memtree_cells=[
                 Cell(
-                    c_tibx.slice_key(slice_id=slice_id).dumps(),
+                    bytes(c_tibx.slice_key(slice_id=slice_id)),
                     slice_record(bytes([slice_id]) * 16, 1000 * slice_id, 1000 * slice_id + 10),
                 )
                 for slice_id in slices
@@ -707,7 +709,7 @@ def volumes(offsets: list[int], indexes: list[int] | None = None) -> bytes:
     """Encode the TLV[18] volumes: the logical byte offset of each archive file, indexed 0, 1, ... by default."""
     indexes = range(len(offsets)) if indexes is None else indexes
     return b"".join(
-        c_tibx.ar_volume(index=index, start_offs=offset).dumps() for index, offset in zip(indexes, offsets, strict=True)
+        bytes(c_tibx.ar_volume(index=index, start_offs=offset)) for index, offset in zip(indexes, offsets, strict=True)
     )
 
 

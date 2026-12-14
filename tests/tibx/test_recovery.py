@@ -65,7 +65,7 @@ def _with_records(records: list[tuple[int, int, int, bytes]], slice_ids: list[in
         ExtentSpec(10, 0, f"slice {slice_id}".encode().ljust(64, b"\x00"), slice_id=slice_id) for slice_id in slice_ids
     ]
     cells = [
-        Cell(c_tibx.slice_key(slice_id=slice_id).dumps(), slice_record(guid, 1000 * slice_id, finished, flags))
+        Cell(bytes(c_tibx.slice_key(slice_id=slice_id)), slice_record(guid, 1000 * slice_id, finished, flags))
         for slice_id, flags, finished, guid in records
     ]
     slices = lsb(4, len(c_tibx.slice_record), memtree_cells=cells)
@@ -160,7 +160,7 @@ def test_recovery_points_from_memtree_and_ctrees() -> None:
     extents = [ExtentSpec(10, 0, b"x" * 64, slice_id=slice_id) for slice_id in SLICES]
 
     def cell(slice_id: int, marker: int) -> Cell:
-        key = c_tibx.slice_key(slice_id=slice_id).dumps()
+        key = bytes(c_tibx.slice_key(slice_id=slice_id))
         return Cell(key, slice_record(bytes([marker]) * 16, 1000 * slice_id, 1000 * slice_id + 10))
 
     leaf_page = len(build_lsm_archive(extents)) // PAGE

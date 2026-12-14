@@ -28,6 +28,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import TYPE_CHECKING, BinaryIO
 
+from dissect.cstruct.util import offsetof
 from dissect.util import ts
 from dissect.util.hash import crc32c, crc64_redis
 
@@ -51,7 +52,7 @@ FIRST_CI_OFFSET = 2 * PAGE_SIZE
 
 # arci_header.crc64 covers the first 512 bytes of an ARCI page, envelope included
 ARCI_CRC64_SIZE = 512
-ARCI_CRC64_OFFSET = len(c_tibx.page_header) + c_tibx.arci_header.fields["crc64"].offset
+ARCI_CRC64_OFFSET = len(c_tibx.page_header) + offsetof(c_tibx.arci_header, "crc64")
 
 # Pages read per step of the backward scan for the live root: 64 KiB growing to 4 MiB.
 # Acronis's own scan doubles the same way, from 256 KiB to 4 MiB; the newest commit is

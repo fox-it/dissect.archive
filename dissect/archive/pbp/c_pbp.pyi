@@ -11,6 +11,7 @@ class _c_pbp(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             version: _c_pbp.uint32 | None = ...,
             offsets: __cs__.Array[_c_pbp.uint32] | None = ...,

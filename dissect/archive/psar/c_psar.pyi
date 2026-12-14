@@ -23,6 +23,7 @@ class _c_psar(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             np_flags: _c_psar.uint32 | None = ...,
             block_lbas: _c_psar.uint32 | None = ...,
@@ -54,6 +55,7 @@ class _c_psar(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             sector_size: _c_psar.uint16 | None = ...,
             unk_42: _c_psar.uint16 | None = ...,
             unk_44: __cs__.CharArray | None = ...,
@@ -79,6 +81,7 @@ class _c_psar(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             mac: __cs__.CharArray | None = ...,
             offset: _c_psar.uint32 | None = ...,
             size: _c_psar.uint32 | None = ...,

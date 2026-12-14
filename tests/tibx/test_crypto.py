@@ -191,7 +191,7 @@ def _with_encr_alg(archive: bytes, alg: int) -> bytes:
     page = bytearray(archive[:PAGE])
     superblock = c_tibx.arch_superblock(bytes(page))
     superblock.body.encr_alg = alg
-    page[: len(c_tibx.arch_superblock)] = superblock.dumps()
+    page[: len(c_tibx.arch_superblock)] = bytes(superblock)
     return finalize(page) + archive[PAGE:]
 
 
@@ -293,7 +293,7 @@ def test_encrypted_segment_shorter_than_its_length(alg: int) -> None:
     page = bytearray(archive[PAGE : 2 * PAGE])  # the segment follows the ARCH page
     header = c_tibx.segment_header(bytes(page[SEGMENT_HEADER_OFFSET:]))
     header.length += 16
-    page[SEGMENT_HEADER_OFFSET : SEGMENT_HEADER_OFFSET + len(c_tibx.segment_header)] = header.dumps()
+    page[SEGMENT_HEADER_OFFSET : SEGMENT_HEADER_OFFSET + len(c_tibx.segment_header)] = bytes(header)
     archive = archive[:PAGE] + finalize(page) + archive[2 * PAGE :]
 
     tibx = TIBX(io.BytesIO(archive))

@@ -125,7 +125,7 @@ def test_linked_lz4_chain() -> None:
 
 
 def test_lz4_block_header_struct_matches_c_tibx() -> None:
-    header = c_tibx.lz4_block_header(compressed_size=0x01020304, uncompressed_size=0x05060708).dumps()
+    header = bytes(c_tibx.lz4_block_header(compressed_size=0x01020304, uncompressed_size=0x05060708))
     assert codec._LZ4_BLOCK_HEADER.size == LZ4_BLOCK_HEADER_SIZE == len(header)
     assert codec._LZ4_BLOCK_HEADER.unpack(header) == (0x01020304, 0x05060708)
 

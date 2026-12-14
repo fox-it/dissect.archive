@@ -976,10 +976,12 @@ class FibMetaSparseTable:
         self.type = FibBlockDescriptorV7 if self.vbk.is_v7() else FibBlockDescriptor
         self._fake_sparse = self.type(
             self.vbk,
-            self.type.__struct__(
-                BlockSize=self.vbk.block_size,
-                Type=c_vbk.BlockLocationType.Sparse,
-            ).dumps(),
+            bytes(
+                self.type.__struct__(
+                    BlockSize=self.vbk.block_size,
+                    Type=c_vbk.BlockLocationType.Sparse,
+                )
+            ),
         )
 
         self._table_count = (count + self.MAX_ENTRIES_PER_TABLE - 1) // self.MAX_ENTRIES_PER_TABLE

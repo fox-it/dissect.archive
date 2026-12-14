@@ -21,6 +21,7 @@ class _c_vma(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             devname_ptr: _c_vma.uint32 | None = ...,
             reserved0: _c_vma.uint32 | None = ...,
             size: _c_vma.uint64 | None = ...,
@@ -47,6 +48,7 @@ class _c_vma(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             version: _c_vma.uint32 | None = ...,
             uuid: __cs__.CharArray | None = ...,
@@ -74,6 +76,7 @@ class _c_vma(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             reserved1: _c_vma.uint16 | None = ...,
             block_count: _c_vma.uint16 | None = ...,

@@ -43,6 +43,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             marker: _c_tibx.uint8 | None = ...,
             type: _c_tibx.PageType | None = ...,
             _pad: _c_tibx.uint16 | None = ...,
@@ -60,7 +61,7 @@ class _c_tibx(__cs__.cstruct):
     class slice_key(__cs__.Structure):
         slice_id: _c_tibx.uint32
         @overload
-        def __init__(self, slice_id: _c_tibx.uint32 | None = ...): ...
+        def __init__(self, /, slice_id: _c_tibx.uint32 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -83,6 +84,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             guid: __cs__.CharArray | None = ...,
             ctime_ms: _c_tibx.uint64 | None = ...,
             ftime_ms: _c_tibx.uint64 | None = ...,
@@ -109,6 +111,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             slice: _c_tibx.slice_record | None = ...,
             sid: _c_tibx.uint32 | None = ...,
             encr_key_id: _c_tibx.uint32 | None = ...,
@@ -173,6 +176,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             header_size: _c_tibx.uint32 | None = ...,
             header_version: _c_tibx.uint16 | None = ...,
@@ -234,7 +238,7 @@ class _c_tibx(__cs__.cstruct):
         header: _c_tibx.page_header
         body: _c_tibx.arch_header
         @overload
-        def __init__(self, header: _c_tibx.page_header | None = ..., body: _c_tibx.arch_header | None = ...): ...
+        def __init__(self, /, header: _c_tibx.page_header | None = ..., body: _c_tibx.arch_header | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -242,7 +246,7 @@ class _c_tibx(__cs__.cstruct):
         index: _c_tibx.uint32
         start_offs: _c_tibx.uint64
         @overload
-        def __init__(self, index: _c_tibx.uint32 | None = ..., start_offs: _c_tibx.uint64 | None = ...): ...
+        def __init__(self, /, index: _c_tibx.uint32 | None = ..., start_offs: _c_tibx.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -264,20 +268,13 @@ class _c_tibx(__cs__.cstruct):
         prev_ci_offset: _c_tibx.uint64
         crc64: _c_tibx.uint64
         volume_offset: _c_tibx.uint64
-        class ar_volume(__cs__.Structure):
-            index: _c_tibx.uint32
-            start_offs: _c_tibx.uint64
-            @overload
-            def __init__(self, index: _c_tibx.uint32 | None = ..., start_offs: _c_tibx.uint64 | None = ...): ...
-            @overload
-            def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
-
-        volumes: __cs__.Array[ar_volume]
+        volumes: __cs__.Array[_c_tibx.ar_volume]
         uuid: _c_tibx.uint128
         session: _c_tibx.uint128
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             version: _c_tibx.uint16 | None = ...,
             _pad: _c_tibx.uint16 | None = ...,
@@ -291,7 +288,7 @@ class _c_tibx(__cs__.cstruct):
             prev_ci_offset: _c_tibx.uint64 | None = ...,
             crc64: _c_tibx.uint64 | None = ...,
             volume_offset: _c_tibx.uint64 | None = ...,
-            volumes: __cs__.Array[ar_volume] | None = ...,
+            volumes: __cs__.Array[_c_tibx.ar_volume] | None = ...,
             uuid: _c_tibx.uint128 | None = ...,
             session: _c_tibx.uint128 | None = ...,
         ): ...
@@ -302,14 +299,16 @@ class _c_tibx(__cs__.cstruct):
         header: _c_tibx.page_header
         commit_info: _c_tibx.arci_header
         @overload
-        def __init__(self, header: _c_tibx.page_header | None = ..., commit_info: _c_tibx.arci_header | None = ...): ...
+        def __init__(
+            self, /, header: _c_tibx.page_header | None = ..., commit_info: _c_tibx.arci_header | None = ...
+        ): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     class tlv_header(__cs__.Structure):
         length: _c_tibx.uint32
         @overload
-        def __init__(self, length: _c_tibx.uint32 | None = ...): ...
+        def __init__(self, /, length: _c_tibx.uint32 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -346,6 +345,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             version: _c_tibx.uint16 | None = ...,
             length: _c_tibx.uint32 | None = ...,
@@ -360,7 +360,7 @@ class _c_tibx(__cs__.cstruct):
     class segment_cbc_header(__cs__.Structure):
         iv: __cs__.CharArray
         @overload
-        def __init__(self, iv: __cs__.CharArray | None = ...): ...
+        def __init__(self, /, iv: __cs__.CharArray | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -368,7 +368,7 @@ class _c_tibx(__cs__.cstruct):
         iv: __cs__.CharArray
         tag: __cs__.CharArray
         @overload
-        def __init__(self, iv: __cs__.CharArray | None = ..., tag: __cs__.CharArray | None = ...): ...
+        def __init__(self, /, iv: __cs__.CharArray | None = ..., tag: __cs__.CharArray | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -377,7 +377,7 @@ class _c_tibx(__cs__.cstruct):
         uncompressed_size: _c_tibx.uint32
         @overload
         def __init__(
-            self, compressed_size: _c_tibx.uint32 | None = ..., uncompressed_size: _c_tibx.uint32 | None = ...
+            self, /, compressed_size: _c_tibx.uint32 | None = ..., uncompressed_size: _c_tibx.uint32 | None = ...
         ): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
@@ -395,6 +395,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             format_version: _c_tibx.uint8 | None = ...,
             nr_ctree: _c_tibx.uint8 | None = ...,
@@ -417,6 +418,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             offset: _c_tibx.uint64 | None = ...,
             tree_sz: _c_tibx.uint64 | None = ...,
             seq: _c_tibx.uint32 | None = ...,
@@ -435,6 +437,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             encoding: _c_tibx.uint8 | None = ...,
             _reserved: _c_tibx.uint8 | None = ...,
             node_count: _c_tibx.uint16 | None = ...,
@@ -473,6 +476,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             magic: __cs__.CharArray | None = ...,
             version: _c_tibx.uint8 | None = ...,
             encoding: _c_tibx.uint8 | None = ...,
@@ -490,14 +494,14 @@ class _c_tibx(__cs__.cstruct):
         count: _c_tibx.uint8
         alive: _c_tibx.uint24
         @overload
-        def __init__(self, count: _c_tibx.uint8 | None = ..., alive: _c_tibx.uint24 | None = ...): ...
+        def __init__(self, /, count: _c_tibx.uint8 | None = ..., alive: _c_tibx.uint24 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     class ldir_value(__cs__.Structure):
         child_offset: _c_tibx.uint64
         @overload
-        def __init__(self, child_offset: _c_tibx.uint64 | None = ...): ...
+        def __init__(self, /, child_offset: _c_tibx.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -510,6 +514,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             volume_id: _c_tibx.uint64 | None = ...,
             source_offset: _c_tibx.uint64 | None = ...,
             extent_length: _c_tibx.uint24 | None = ...,
@@ -523,14 +528,14 @@ class _c_tibx(__cs__.cstruct):
         segment_id: _c_tibx.uint64
         extent_index: _c_tibx.uint16
         @overload
-        def __init__(self, segment_id: _c_tibx.uint64 | None = ..., extent_index: _c_tibx.uint16 | None = ...): ...
+        def __init__(self, /, segment_id: _c_tibx.uint64 | None = ..., extent_index: _c_tibx.uint16 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
     class segment_map_key(__cs__.Structure):
         segment_id: _c_tibx.uint64
         @overload
-        def __init__(self, segment_id: _c_tibx.uint64 | None = ...): ...
+        def __init__(self, /, segment_id: _c_tibx.uint64 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -543,6 +548,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             page_count: _c_tibx.uint64 | None = ...,
             page_offset: _c_tibx.uint64 | None = ...,
             cache_level: _c_tibx.uint32 | None = ...,
@@ -564,6 +570,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             slice_id: _c_tibx.uint32 | None = ...,
             flags: _c_tibx.ItemFlags | None = ...,
             type: _c_tibx.uint8 | None = ...,
@@ -574,7 +581,7 @@ class _c_tibx(__cs__.cstruct):
     class imap_value(__cs__.Structure):
         extra_streams: _c_tibx.uint8
         @overload
-        def __init__(self, extra_streams: _c_tibx.uint8 | None = ...): ...
+        def __init__(self, /, extra_streams: _c_tibx.uint8 | None = ...): ...
         @overload
         def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
 
@@ -590,6 +597,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             index: _c_tibx.uint8 | None = ...,
             flags: _c_tibx.StreamFlags | None = ...,
             id: _c_tibx.uint64 | None = ...,
@@ -607,6 +615,7 @@ class _c_tibx(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             format: _c_tibx.uint8 | None = ...,
             alg: _c_tibx.uint8 | None = ...,
             iter_log2: _c_tibx.uint8 | None = ...,
@@ -629,6 +638,7 @@ class _c_boot(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             jump: __cs__.CharArray | None = ...,
             oem_id: __cs__.CharArray | None = ...,
             bytes_per_sector: _c_boot.uint16 | None = ...,
@@ -649,6 +659,7 @@ class _c_boot(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             jump: __cs__.CharArray | None = ...,
             fs_name: __cs__.CharArray | None = ...,
             _must_be_zero: __cs__.CharArray | None = ...,
@@ -682,6 +693,7 @@ class _c_boot(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             jump: __cs__.CharArray | None = ...,
             oem_id: __cs__.CharArray | None = ...,
             bytes_per_sector: _c_boot.uint16 | None = ...,
@@ -714,6 +726,7 @@ class _c_boot(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             inodes_count: _c_boot.uint32 | None = ...,
             blocks_count: _c_boot.uint32 | None = ...,
             _unused0: __cs__.CharArray | None = ...,
@@ -734,6 +747,7 @@ class _c_boot(__cs__.cstruct):
         @overload
         def __init__(
             self,
+            /,
             boot_flag: _c_boot.uint8 | None = ...,
             chs_first: __cs__.CharArray | None = ...,
             type: _c_boot.uint8 | None = ...,
@@ -746,33 +760,14 @@ class _c_boot(__cs__.cstruct):
 
     class mbr(__cs__.Structure):
         bootstrap: __cs__.CharArray
-        class mbr_partition(__cs__.Structure):
-            boot_flag: _c_boot.uint8
-            chs_first: __cs__.CharArray
-            type: _c_boot.uint8
-            chs_last: __cs__.CharArray
-            lba_start: _c_boot.uint32
-            sectors: _c_boot.uint32
-            @overload
-            def __init__(
-                self,
-                boot_flag: _c_boot.uint8 | None = ...,
-                chs_first: __cs__.CharArray | None = ...,
-                type: _c_boot.uint8 | None = ...,
-                chs_last: __cs__.CharArray | None = ...,
-                lba_start: _c_boot.uint32 | None = ...,
-                sectors: _c_boot.uint32 | None = ...,
-            ): ...
-            @overload
-            def __init__(self, fh: bytes | memoryview | bytearray | BinaryIO, /): ...
-
-        partitions: __cs__.Array[mbr_partition]
+        partitions: __cs__.Array[_c_boot.mbr_partition]
         signature: _c_boot.uint16
         @overload
         def __init__(
             self,
+            /,
             bootstrap: __cs__.CharArray | None = ...,
-            partitions: __cs__.Array[mbr_partition] | None = ...,
+            partitions: __cs__.Array[_c_boot.mbr_partition] | None = ...,
             signature: _c_boot.uint16 | None = ...,
         ): ...
         @overload
